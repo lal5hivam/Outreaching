@@ -1,0 +1,13 @@
+Hello {first_name}, 
+
+​I hope you are doing well. My name is {first_name}, and I am a final year Comuter Science student from Bareilly. I am reaching out to inquire if there are any current or upcoming technical opportunities at {company_name} where I can contribute and grow as a professional.
+
+​During my studies, I developed skills in Full-Stack Development with AI-integrations and gained hands-on experience through nummerous competitions and personal projects. I build a Financial audit generation mobile app in an AI Finance Hackathon at IIT Kanpur.
+
+I would be thrilled to bring my enthusiasm and fresh perspective to your team.
+
+​Thank you for your time and consideration. I look forward to the possibility of hearing from you.
+
+​Best regards,
+{sender_name}
+https://lal5hivam.online

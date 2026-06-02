@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lead Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="page">
+      <section class="card app-card" aria-labelledby="page-heading">
+        <p class="eyebrow">Lead Capture</p>
+        <h1 id="page-heading">Lead manager</h1>
+        <p class="intro">
+          Manage both general lead outreach and role-specific lead outreach from the same Google spreadsheet.
+        </p>
+
+        <div class="workflow-grid">
+          <section class="workflow" data-workflow="general" aria-labelledby="general-heading">
+            <div class="workflow-heading">
+              <div>
+                <h2 id="general-heading">General Lead Outreach</h2>
+                <p>Uses the Sheet1 tab and the general email template.</p>
+              </div>
+              <span class="sheet-pill">Sheet1</span>
+            </div>
+
+            <div class="action-buttons" aria-label="General lead actions">
+              <button class="secondary-button" type="button" data-action="show-list">Show list</button>
+              <button type="button" data-action="show-form">Add entry</button>
+              <button class="warning-button" type="button" data-action="send-emails">Send pending emails</button>
+            </div>
+            <p class="status action-status" data-email-status role="status" aria-live="polite"></p>
+
+            <section class="panel is-hidden" data-panel="list" aria-labelledby="general-list-heading">
+              <div class="panel-header">
+                <div>
+                  <h3 id="general-list-heading">General lead list</h3>
+                  <p>Rows currently stored in Sheet1.</p>
+                </div>
+                <button class="text-button" type="button" data-action="refresh-list">Refresh</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Company</th>
+                      <th>LinkedIn</th>
+                      <th>Email</th>
+                      <th>Email Sent</th>
+                    </tr>
+                  </thead>
+                  <tbody data-lead-list></tbody>
+                </table>
+              </div>
+              <p class="status" data-list-status role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="panel is-hidden" data-panel="form" aria-labelledby="general-form-heading">
+              <h3 id="general-form-heading">Add a general lead</h3>
+              <p>Store contact details directly in Sheet1.</p>
+
+              <form data-lead-form>
+                <label for="general-name">Name</label>
+                <input id="general-name" name="name" type="text" placeholder="Aarav Sharma" required>
+
+                <label for="general-company-name">Company name</label>
+                <input id="general-company-name" name="company_name" type="text" placeholder="Acme Inc." required>
+
+                <label for="general-linkedin-url">LinkedIn account link</label>
+                <input
+                  id="general-linkedin-url"
+                  name="linkedin_url"
+                  type="url"
+                  placeholder="https://www.linkedin.com/in/name"
+                  required
+                >
+
+                <label for="general-email">Email</label>
+                <input id="general-email" name="email" type="email" placeholder="name@company.com" required>
+
+                <label class="checkbox-row" for="general-email-sent">
+                  <input id="general-email-sent" name="email_sent" type="checkbox" value="1">
+                  <span>Email already sent</span>
+                </label>
+
+                <button type="submit">Save general entry</button>
+                <p class="status" data-form-status role="status" aria-live="polite"></p>
+              </form>
+            </section>
+          </section>
+
+          <section class="workflow" data-workflow="role" aria-labelledby="role-heading">
+            <div class="workflow-heading">
+              <div>
+                <h2 id="role-heading">Role Specific Outreach</h2>
+                <p>Uses the Sheet2 tab and the role-specific email template.</p>
+              </div>
+              <span class="sheet-pill">Sheet2</span>
+            </div>
+
+            <div class="action-buttons" aria-label="Role-specific lead actions">
+              <button class="secondary-button" type="button" data-action="show-list">Show list</button>
+              <button type="button" data-action="show-form">Add entry</button>
+              <button class="warning-button" type="button" data-action="send-emails">Send role emails</button>
+            </div>
+            <p class="status action-status" data-email-status role="status" aria-live="polite"></p>
+
+            <section class="panel is-hidden" data-panel="list" aria-labelledby="role-list-heading">
+              <div class="panel-header">
+                <div>
+                  <h3 id="role-list-heading">Role lead list</h3>
+                  <p>Rows currently stored in Sheet2.</p>
+                </div>
+                <button class="text-button" type="button" data-action="refresh-list">Refresh</button>
+              </div>
+              <div class="table-wrap">
+                <table class="wide-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Company</th>
+                      <th>Job Title</th>
+                      <th>Job ID</th>
+                      <th>Job Link</th>
+                      <th>LinkedIn</th>
+                      <th>Email</th>
+                      <th>Email Sent</th>
+                    </tr>
+                  </thead>
+                  <tbody data-lead-list></tbody>
+                </table>
+              </div>
+              <p class="status" data-list-status role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="panel is-hidden" data-panel="form" aria-labelledby="role-form-heading">
+              <h3 id="role-form-heading">Add a role-specific lead</h3>
+              <p>Store contact and role details directly in Sheet2.</p>
+
+              <form data-lead-form>
+                <label for="role-name">Name</label>
+                <input id="role-name" name="name" type="text" placeholder="Aarav Sharma" required>
+
+                <label for="role-company-name">Company name</label>
+                <input id="role-company-name" name="company_name" type="text" placeholder="Acme Inc." required>
+
+                <label for="role-job-title">Job title</label>
+                <input id="role-job-title" name="job_title" type="text" placeholder="Software Engineer" required>
+
+                <label for="role-job-id">Job ID</label>
+                <input id="role-job-id" name="job_id" type="text" placeholder="REQ-1234" required>
+
+                <label for="role-job-link">Job link</label>
+                <input id="role-job-link" name="job_link" type="url" placeholder="https://company.com/jobs/REQ-1234">
+
+                <label for="role-linkedin-url">LinkedIn account link</label>
+                <input
+                  id="role-linkedin-url"
+                  name="linkedin_url"
+                  type="url"
+                  placeholder="https://www.linkedin.com/in/name"
+                  required
+                >
+
+                <label for="role-email">Email</label>
+                <input id="role-email" name="email" type="email" placeholder="name@company.com" required>
+
+                <label class="checkbox-row" for="role-email-sent">
+                  <input id="role-email-sent" name="email_sent" type="checkbox" value="1">
+                  <span>Email already sent</span>
+                </label>
+
+                <button type="submit">Save role entry</button>
+                <p class="status" data-form-status role="status" aria-live="polite"></p>
+              </form>
+            </section>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const workflows = {
+        general: {
+          key: "general",
+          label: "general lead outreach",
+          columns: [
+            { key: "name" },
+            { key: "company_name" },
+            { key: "linkedin_url", type: "link", text: "Open profile" },
+            { key: "email" },
+            { key: "email_sent", type: "binary" }
+          ]
+        },
+        role: {
+          key: "role",
+          label: "role-specific outreach",
+          columns: [
+            { key: "name" },
+            { key: "company_name" },
+            { key: "job_title" },
+            { key: "job_id" },
+            { key: "job_link", type: "link", text: "Open job" },
+            { key: "linkedin_url", type: "link", text: "Open profile" },
+            { key: "email" },
+            { key: "email_sent", type: "binary" }
+          ]
+        }
+      };
+
+      function getWorkflowElements(workflow) {
+        const root = document.querySelector(`[data-workflow="${workflow.key}"]`);
+        return {
+          ...workflow,
+          root,
+          form: root.querySelector("[data-lead-form]"),
+          formPanel: root.querySelector('[data-panel="form"]'),
+          listPanel: root.querySelector('[data-panel="list"]'),
+          leadList: root.querySelector("[data-lead-list]"),
+          listStatus: root.querySelector("[data-list-status]"),
+          formStatus: root.querySelector("[data-form-status]"),
+          emailStatus: root.querySelector("[data-email-status]"),
+          showFormButton: root.querySelector('[data-action="show-form"]'),
+          showListButton: root.querySelector('[data-action="show-list"]'),
+          refreshListButton: root.querySelector('[data-action="refresh-list"]'),
+          sendEmailsButton: root.querySelector('[data-action="send-emails"]')
+        };
+      }
+
+      function showPanel(workflow, panelName) {
+        workflow.formPanel.classList.toggle("is-hidden", panelName !== "form");
+        workflow.listPanel.classList.toggle("is-hidden", panelName !== "list");
+      }
+
+      function setStatus(element, message, type = "") {
+        element.className = element.classList.contains("action-status")
+          ? "status action-status"
+          : "status";
+        if (type) {
+          element.classList.add(type);
+        }
+        element.textContent = message;
+      }
+
+      function addCell(row, value) {
+        const cell = document.createElement("td");
+        cell.textContent = value || "-";
+        row.appendChild(cell);
+      }
+
+      function addLinkCell(row, value, text) {
+        const cell = document.createElement("td");
+        if (value) {
+          const link = document.createElement("a");
+          link.href = value;
+          link.target = "_blank";
+          link.rel = "noreferrer";
+          link.textContent = text;
+          cell.appendChild(link);
+        } else {
+          cell.textContent = "-";
+        }
+        row.appendChild(cell);
+      }
+
+      function renderLeadList(workflow, leads) {
+        workflow.leadList.innerHTML = "";
+
+        if (!leads.length) {
+          const row = document.createElement("tr");
+          const cell = document.createElement("td");
+          cell.colSpan = workflow.columns.length;
+          cell.className = "empty-cell";
+          cell.textContent = "No leads found yet.";
+          row.appendChild(cell);
+          workflow.leadList.appendChild(row);
+          return;
+        }
+
+        leads.forEach((lead) => {
+          const row = document.createElement("tr");
+
+          workflow.columns.forEach((column) => {
+            const value = lead[column.key];
+            if (column.type === "link") {
+              addLinkCell(row, value, column.text);
+            } else if (column.type === "binary") {
+              addCell(row, String(value) === "1" ? "Yes" : "No");
+            } else {
+              addCell(row, value);
+            }
+          });
+
+          workflow.leadList.appendChild(row);
+        });
+      }
+
+      async function loadLeadList(workflow) {
+        showPanel(workflow, "list");
+        setStatus(workflow.listStatus, "Loading leads...");
+
+        try {
+          const response = await fetch(`/api/${workflow.key}/leads`);
+          const result = await response.json();
+
+          if (!response.ok) {
+            throw new Error(result.message || "Unable to load leads.");
+          }
+
+          renderLeadList(workflow, result.leads);
+          setStatus(
+            workflow.listStatus,
+            `${result.leads.length} lead${result.leads.length === 1 ? "" : "s"} loaded.`,
+            "success"
+          );
+        } catch (error) {
+          workflow.leadList.innerHTML = "";
+          setStatus(workflow.listStatus, error.message, "error");
+        }
+      }
+
+      async function sendPendingEmails(workflow) {
+        const shouldSend = window.confirm(
+          `This will send the configured template to every pending ${workflow.label} lead. Continue?`
+        );
+
+        if (!shouldSend) {
+          return;
+        }
+
+        workflow.sendEmailsButton.disabled = true;
+        setStatus(workflow.emailStatus, "Sending pending emails...");
+
+        try {
+          const response = await fetch(`/api/${workflow.key}/send-pending-emails`, {
+            method: "POST"
+          });
+          const result = await response.json();
+
+          if (!response.ok) {
+            throw new Error(result.message || "Unable to send pending emails.");
+          }
+
+          setStatus(workflow.emailStatus, result.message, "success");
+          await loadLeadList(workflow);
+        } catch (error) {
+          setStatus(workflow.emailStatus, error.message, "error");
+        } finally {
+          workflow.sendEmailsButton.disabled = false;
+        }
+      }
+
+      async function submitLeadForm(workflow, event) {
+        event.preventDefault();
+        const submitButton = workflow.form.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        setStatus(workflow.formStatus, "Saving lead...");
+
+        const payload = Object.fromEntries(new FormData(workflow.form).entries());
+        payload.email_sent = payload.email_sent ? "1" : "0";
+
+        try {
+          const response = await fetch(`/api/${workflow.key}/leads`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json();
+
+          if (!response.ok) {
+            const validationMessage = result.errors
+              ? Object.values(result.errors).join(" ")
+              : result.message;
+            throw new Error(validationMessage || "Unable to add lead.");
+          }
+
+          setStatus(workflow.formStatus, result.message, "success");
+          workflow.form.reset();
+          await loadLeadList(workflow);
+        } catch (error) {
+          setStatus(workflow.formStatus, error.message, "error");
+        } finally {
+          submitButton.disabled = false;
+        }
+      }
+
+      Object.values(workflows).map(getWorkflowElements).forEach((workflow) => {
+        workflow.showFormButton.addEventListener("click", () => showPanel(workflow, "form"));
+        workflow.showListButton.addEventListener("click", () => loadLeadList(workflow));
+        workflow.refreshListButton.addEventListener("click", () => loadLeadList(workflow));
+        workflow.sendEmailsButton.addEventListener("click", () => sendPendingEmails(workflow));
+        workflow.form.addEventListener("submit", (event) => submitLeadForm(workflow, event));
+      });
+    </script>
+  </body>
+</html>

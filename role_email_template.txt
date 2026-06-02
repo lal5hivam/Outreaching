@@ -1,0 +1,20 @@
+
+Dear {first_name},
+
+I hope you are doing well.
+
+My name is {sender_name}, and I am a final year Computer Science Student from Bareilly. I came across the opportunity for the role of {job_title}, Job Id : {job_id} at {company_name} and I would like to express my interest in contributing to your team.
+
+I have been actively building my skills in ReactJS, Rest API's and MERN Stack development, along with solving Data Structures & Algorithms problems and working on solution-driven projects with a research oriented approach.
+
+I am particularly interested in {company_name} because of its work culture that will help me gain experience and I would be applying my skills for real-world industry projects.
+
+I would appreciate the opportunity to discuss how my skills and enthusiasm align with your team’s requirements. I have attached my resume for your consideration.
+
+Looking forward to hearing from you.
+
+
+Best regards,
+{sender_name}
++91 98394 18562
+https://lal5hivam.online
